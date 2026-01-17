@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Campaign {
+  id          String          @id @default(uuid())
+  name        String
+  discountVal Int
+  active      Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  tokens      ReferralToken[]
+}
+
+model ReferralToken {
+  id          String    @id @default(uuid())
+  token       String    @unique
+  campaignId  String
+  campaign    Campaign  @relation(fields: [campaignId], references: [id])
+  status      String    // GENERATED | USED
+  generatedAt DateTime  @default(now())
+  usedAt      DateTime?
+}
